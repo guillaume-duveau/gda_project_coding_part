@@ -26,7 +26,7 @@ def download_dataset_qm9(datadir, dataname, splits=None, calculate_thermo=True, 
         'Downloading and processing GDB9 dataset. Output will be in directory: {}.'.format(gdb9dir))
 
     logging.info('Beginning download of GDB9 dataset!')
-    gdb9_url_data = 'https://springernature.figshare.com/ndownloader/files/3195389'
+    gdb9_url_data = 'https://api.figshare.com/v2/file/download/3195389'
     gdb9_tar_data = join(gdb9dir, 'dsgdb9nsd.xyz.tar.bz2')
     # gdb9_tar_file = join(gdb9dir, 'dsgdb9nsd.xyz.tar.bz2')
     # gdb9_tar_data =
@@ -80,7 +80,7 @@ def gen_splits_gdb9(gdb9dir, cleanup=True):
     set.
     """
     logging.info('Splits were not specified! Automatically generating.')
-    gdb9_url_excluded = 'https://springernature.figshare.com/ndownloader/files/3195404'
+    gdb9_url_excluded = 'https://api.figshare.com/v2/file/download/3195404'
     gdb9_txt_excluded = join(gdb9dir, 'uncharacterized.txt')
     urllib.request.urlretrieve(gdb9_url_excluded, filename=gdb9_txt_excluded)
 
@@ -144,7 +144,7 @@ def get_thermo_dict(gdb9dir, cleanup=True):
     """
     # Download thermochemical energy
     logging.info('Downloading thermochemical energy.')
-    gdb9_url_thermo = 'https://springernature.figshare.com/ndownloader/files/3195395'
+    gdb9_url_thermo = 'https://api.figshare.com/v2/file/download/3195395'
     gdb9_txt_thermo = join(gdb9dir, 'atomref.txt')
 
     urllib.request.urlretrieve(gdb9_url_thermo, filename=gdb9_txt_thermo)
@@ -213,7 +213,7 @@ def get_unique_charges(charges):
     Get count of each charge for each molecule.
     """
     # Create a dictionary of charges
-    charge_counts = {z: np.zeros(len(charges), dtype=np.int)
+    charge_counts = {z: np.zeros(len(charges), dtype=int)
                      for z in np.unique(charges)}
     print(charge_counts.keys())
 

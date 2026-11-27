@@ -104,6 +104,10 @@ def main():
         help='N tries to find stable molecule for gif animation')
     parser.add_argument('--n_nodes', type=int, default=19,
                         help='number of atoms in molecule for gif animation')
+    parser.add_argument('--nf', type=int, default=None,
+                        help='Override the saved model hidden dimension')
+    parser.add_argument('--diffusion_steps', type=int, default=None,
+                        help='Override the saved model diffusion steps')
 
     eval_args, unparsed_args = parser.parse_known_args()
 
@@ -111,6 +115,11 @@ def main():
 
     with open(join(eval_args.model_path, 'args.pickle'), 'rb') as f:
         args = pickle.load(f)
+
+    if eval_args.nf is not None:
+        args.nf = eval_args.nf
+    if eval_args.diffusion_steps is not None:
+        args.diffusion_steps = eval_args.diffusion_steps
 
     # CAREFUL with this -->
     if not hasattr(args, 'normalization_factor'):
@@ -158,7 +167,6 @@ def main():
         args, eval_args, device, flow,
         n_tries=eval_args.n_tries, n_nodes=eval_args.n_nodes,
         dataset_info=dataset_info)
-
 
 if __name__ == "__main__":
     main()

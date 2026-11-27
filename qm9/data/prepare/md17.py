@@ -90,9 +90,9 @@ def gen_splits_md17(num_pts):
     data_perm = np.random.permutation(num_pts)
 
     # Create masks for which splits to invoke
-    mask_train = np.zeros(num_pts, dtype=np.bool)
-    mask_valid = np.zeros(num_pts, dtype=np.bool)
-    mask_test = np.zeros(num_pts, dtype=np.bool)
+    mask_train = np.zeros(num_pts, dtype=bool)
+    mask_valid = np.zeros(num_pts, dtype=bool)
+    mask_test = np.zeros(num_pts, dtype=bool)
 
     # For historical reasons, this is the indexing on the
     # 50k/10k/10k train/valid/test splits used in the paper.
