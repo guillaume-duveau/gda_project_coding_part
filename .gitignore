@@ -5,6 +5,7 @@ data/*
 bash.sh
 kohler/cache/*
 *.ipynb
+!qm9_validite_par_taille.ipynb
 .
 *.log
 *wandb*

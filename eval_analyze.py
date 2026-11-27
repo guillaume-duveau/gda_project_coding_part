@@ -117,6 +117,10 @@ def main():
                         help='Specify model path')
     parser.add_argument('--batch_size_gen', type=int, default=100,
                         help='Specify model path')
+    parser.add_argument('--nf', type=int, default=None,
+                        help='Override the saved model hidden dimension')
+    parser.add_argument('--diffusion_steps', type=int, default=None,
+                        help='Override the saved model diffusion steps')
     parser.add_argument('--save_to_xyz', type=eval, default=False,
                         help='Should save samples to xyz files.')
 
@@ -126,6 +130,11 @@ def main():
 
     with open(join(eval_args.model_path, 'args.pickle'), 'rb') as f:
         args = pickle.load(f)
+
+    if eval_args.nf is not None:
+        args.nf = eval_args.nf
+    if eval_args.diffusion_steps is not None:
+        args.diffusion_steps = eval_args.diffusion_steps
 
     # CAREFUL with this -->
     if not hasattr(args, 'normalization_factor'):
